@@ -28,7 +28,9 @@ I documented relevant AI prompts as comments within my source code.
 
 ## Deployment
 
-My portfolio is hosted on Netlify and can be accessed here:
+Netlify: https://benjikovarik.netlify.app
+Github: https://github.com/Super-0/mi349-portfolio/edit/final
+
 
 
 
