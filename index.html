@@ -42,47 +42,6 @@
     </header>
 
 
-    <div class="section-indicator">
-
-        <div class="section-arc" aria-hidden="true"></div>
-
-        <div class="wheel-callout" data-callout="0" aria-hidden="true">
-            <span class="callout-dot"></span>
-            <span class="callout-diagonal"></span>
-            <span class="callout-flat"></span>
-            <span class="callout-title">HOME</span>
-        </div>
-
-        <div class="wheel-callout" data-callout="1" aria-hidden="true">
-            <span class="callout-dot"></span>
-            <span class="callout-diagonal"></span>
-            <span class="callout-flat"></span>
-            <span class="callout-title">ABOUT</span>
-        </div>
-
-        <div class="wheel-callout" data-callout="2" aria-hidden="true">
-            <span class="callout-dot"></span>
-            <span class="callout-diagonal"></span>
-            <span class="callout-flat"></span>
-            <span class="callout-title">PROJECTS</span>
-        </div>
-
-        <div class="wheel-callout" data-callout="3" aria-hidden="true">
-            <span class="callout-dot"></span>
-            <span class="callout-diagonal"></span>
-            <span class="callout-flat"></span>
-            <span class="callout-title">CONTACT</span>
-        </div>
-
-        <span id="section-number" aria-hidden="true">//01</span>
-
-        <span id="current-section-status" class="sr-only" aria-live="polite">
-            Home
-        </span>
-
-    </div>
-
-
     <main>
 
         <section id="intro" class="standard-section" aria-labelledby="intro-heading">
@@ -104,7 +63,7 @@
             </div>
 
 
-            <aside class="section-side" aria-label="Profile summary">
+            <div class="section-side" role="group" aria-label="Profile summary">
 
                 <p class="side-label">
                     PROFILE
@@ -129,7 +88,7 @@
 
                 </dl>
 
-            </aside>
+            </div>
 
         </section>
 
@@ -156,7 +115,7 @@
             </div>
 
 
-            <aside class="section-side" aria-label="Interests">
+            <div class="section-side" role="group" aria-label="Interests">
 
                 <p class="side-label">
                     INTERESTS
@@ -170,7 +129,7 @@
                     <li>Useful personal projects</li>
                 </ul>
 
-            </aside>
+            </div>
 
         </section>
 
@@ -186,9 +145,9 @@
                     <h3>PokéRun</h3>
 
                     <figure>
-                        <img src="images/PokeRun.png"
+                        <img src="images/PokeRun.webp"
                             alt="PokéRun running Pokémon Emerald in the browser with custom controls and save features"
-                            width="800">
+                            width="800" height="413" loading="lazy">
 
                         <figcaption>
                             PokéRun running Pokémon Emerald in the browser with custom controls
@@ -196,26 +155,33 @@
                         </figcaption>
                     </figure>
 
+                    <h4>Overview</h4>
                     <p>
-                        PokéRun is a browser-based Pokémon project I have been building around
-                        playing and tracking Pokémon games in one place. It combines an
-                        in-browser emulator with features for saves, run tracking, game
-                        information, and multiplayer.
+                        PokéRun is a browser-based Pokémon project that combines emulation, game
+                        tracking, save management, and multiplayer into one interface.
                     </p>
 
+                    <h4>Development Process</h4>
+                    <ul>
+                        <li><strong>Prototyping:</strong> Started with a dashboard that displayed
+                            simulated Pokémon game information.</li>
+                        <li><strong>Emulation:</strong> Integrated an emulator to run Pokémon Emerald
+                            directly in the browser.</li>
+                        <li><strong>Game tracking:</strong> Worked on reading game memory to display
+                            live information instead of simulated data.</li>
+                        <li><strong>Multiplayer:</strong> Developed and tested player synchronization
+                            while allowing players to maintain separate saves and story progress.</li>
+                    </ul>
                     <p>
-                        The project currently supports playing Pokémon Emerald in the browser
-                        with keyboard controls, save syncing, fullscreen, and different game
-                        speeds. I have also been working on multiplayer, where two players can
-                        see each other's location while still keeping their own saves and story
-                        progress.
+                        One of the biggest challenges was synchronizing players across different maps
+                        and game speeds. I went through multiple rounds of testing to identify and
+                        address these issues.
                     </p>
 
+                    <h4>Outcome</h4>
                     <p>
-                        One of my main goals with PokéRun is figuring out how to read game
-                        information from different Pokémon games and turn it into a consistent
-                        interface. I have also been designing the project so more games and
-                        features can be added over time.
+                        The project currently supports browser-based gameplay, save syncing, fullscreen,
+                        and adjustable game speeds. Multiplayer remains in development.
                     </p>
 
                 </article>
@@ -226,28 +192,39 @@
                     <h3>D2L Assignment Dashboard</h3>
 
                     <figure>
-                        <img src="images/d2ldashboard.png"
+                        <img src="images/d2ldashboard.webp"
                             alt="Mobile assignment dashboard showing upcoming work across several classes"
-                            width="400">
+                            width="400" height="478" loading="lazy">
 
                         <figcaption>
                             A concept for seeing assignments from multiple classes in one view.
                         </figcaption>
                     </figure>
 
+                    <h4>Overview</h4>
                     <p>
-                        I made this because I wanted one place to see what was due instead of
-                        opening every D2L course page separately.
+                        I built a Chrome extension that brings upcoming D2L assignments into one
+                        dashboard so I wouldn't have to check each course individually.
                     </p>
 
+                    <h4>Development Process</h4>
                     <p>
-                        It is a Chrome extension that collects upcoming D2L due dates and puts
-                        them into one organized dashboard.
+                        I built the initial version mostly in one sitting using JavaScript and Chrome's
+                        extension API. Several weeks later, I returned to the project and added:
                     </p>
+                    <ul>
+                        <li><strong>Completion tracking:</strong> Mark assignments as completed.</li>
+                        <li><strong>Weekly organization:</strong> Separate assignments into This Week,
+                            Next Week, and Later.</li>
+                        <li><strong>Course settings:</strong> Choose which courses appear in the
+                            dashboard.</li>
+                    </ul>
+                    <p>Assignment information is stored locally in the browser.</p>
 
+                    <h4>Outcome</h4>
                     <p>
-                        I wanted the due dates and assignment details to be easier to scan,
-                        especially during busy weeks.
+                        The extension makes it easier to check upcoming deadlines and keep track of
+                        coursework without repeatedly navigating through D2L.
                     </p>
 
                     <p>
@@ -266,9 +243,9 @@
                     <h3>Task Memory API</h3>
 
                     <figure>
-                        <img src="images/architecture.png"
+                        <img src="images/architecture.webp"
                             alt="Task Memory API architecture from local requests to database storage and reminder handling"
-                            width="800">
+                            width="800" height="1000" loading="lazy">
 
                         <figcaption>
                             Task Memory API architecture from local requests to database storage
@@ -276,11 +253,13 @@
                         </figcaption>
                     </figure>
 
+                    <h4>Overview</h4>
                     <p>
                         Task Memory API is a project I made to keep track of memories, tasks,
                         events, and reminders through an API.
                     </p>
 
+                    <h4>Development Process</h4>
                     <p>
                         I used Express, Prisma, and SQLite. It helped me learn more about how an
                         API can organize data and how to make sure the same reminder does not get
@@ -303,15 +282,16 @@
                     <h3>Japanese Companion App</h3>
 
                     <figure>
-                        <img src="images/japanese-class-companion.png"
+                        <img src="images/japanese-class-companion.webp"
                             alt="Dashboard for a Japanese class companion showing course materials and upcoming work"
-                            width="800">
+                            width="800" height="423" loading="lazy">
 
                         <figcaption>
                             A dashboard concept for organizing Japanese course materials.
                         </figcaption>
                     </figure>
 
+                    <h4>Overview</h4>
                     <p>
                         I made this because studying Japanese can mean switching between a lot
                         of different pages and resources. I wanted to make one place for
@@ -324,12 +304,11 @@
                     </p>
 
                     <h4>Ideas for the project</h4>
-
                     <ul>
-                        <li>Toggleable furigana</li>
-                        <li>Vocabulary definitions</li>
-                        <li>Grammar explanations</li>
-                        <li>Flashcards</li>
+                        <li><strong>Toggleable furigana</strong></li>
+                        <li><strong>Vocabulary definitions</strong></li>
+                        <li><strong>Grammar explanations</strong></li>
+                        <li><strong>Flashcards</strong></li>
                     </ul>
 
                     <p>
@@ -360,7 +339,7 @@
             </div>
 
 
-            <aside class="section-side" aria-label="Contact links">
+            <div class="section-side" role="group" aria-label="Contact links">
 
                 <p class="side-label">
                     LINKS
@@ -380,11 +359,35 @@
 
                 </address>
 
-            </aside>
+            </div>
 
         </section>
 
     </main>
+
+
+    <div class="section-indicator">
+        <div class="section-dial" aria-hidden="true">
+            <div class="section-measurement-ring"></div>
+            <div class="section-inner-ring"></div>
+            <span id="section-number">//01</span>
+
+            <div class="wheel-callout">
+                <span class="callout-dot"></span>
+                <span class="callout-diagonal"></span>
+                <span class="callout-flat"></span>
+                <div class="callout-label-window">
+                    <div class="callout-labels">
+                        <span class="callout-title">Home</span>
+                        <span class="callout-title">About</span>
+                        <span class="callout-title">Projects</span>
+                        <span class="callout-title">Contact</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <span id="current-section-status" class="sr-only" aria-live="polite">Home</span>
+    </div>
 
 
     <footer>
@@ -405,8 +408,6 @@
     </footer>
 
 
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
     <script src="script.js"></script>
 
 </body>

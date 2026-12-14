@@ -259,7 +259,7 @@ main > section {
 
     font-family: "13 Misa", "Orbitron", sans-serif;
 
-    font-size: 0.7rem;
+    font-size: 1.05rem;
     font-weight: 400;
 
     line-height: 1.2;
@@ -613,8 +613,8 @@ clearly belong to the same card system, but feel more like the main project.
         #aab3ba;
 }
 
-.project-grid article p {
-    max-width: 900px;
+.project-grid article :is(p, ul) {
+    max-width: 75ch;
 
     margin:
         0
@@ -623,8 +623,13 @@ clearly belong to the same card system, but feel more like the main project.
 
     font-family: "Space Grotesk", sans-serif;
 
-    font-size: 0.92rem;
+    font-size: 1rem;
+    font-weight: 400;
     line-height: 1.6;
+}
+
+.project-grid article li strong {
+    font-weight: 700;
 }
 
 .project-grid article p:last-child {
@@ -662,14 +667,16 @@ clearly belong to the same card system, but feel more like the main project.
 
     font-family: "13 Misa", "Orbitron", sans-serif;
 
-    font-size: 0.5rem;
+    font-size: 0.75rem;
     font-weight: 400;
+
+    line-height: 1.2;
 
     letter-spacing: 0;
 }
 
 .featured-project h3 {
-    padding-top: 12px;
+    padding-top: 18px;
 }
 
 h3 {
@@ -693,31 +700,16 @@ h3 {
         rgba(48, 79, 112, 0.22);
 }
 
-h3::before {
-    content: "✴︎";
-
-    margin-right: 8px;
+.project-grid h4 {
+    margin: 22px 0 8px;
 
     color: var(--blue);
 
     font-family: "Space Grotesk", sans-serif;
 
-    text-shadow: none;
-}
-
-h4 {
-    margin-top: 22px;
-
-    color: var(--blue);
-
-    font-family: "13 Misa", "Orbitron", sans-serif;
-
-    font-size: 0.7rem;
-    font-weight: 400;
-
-    letter-spacing: 0;
-
-    text-transform: uppercase;
+    font-size: 1.2rem;
+    font-weight: 600;
+    line-height: 1.3;
 }
 
 figure {
@@ -750,7 +742,11 @@ figure img {
         var(--black);
 }
 
-figcaption {
+.project-grid figure img {
+    margin-inline: auto;
+}
+
+.project-grid figcaption {
     margin-top: 6px;
 
     padding:
@@ -766,7 +762,7 @@ figcaption {
 
     font-family: "Space Grotesk", sans-serif;
 
-    font-size: 0.74rem;
+    font-size: 0.8rem;
     font-weight: 500;
 }
 
@@ -790,224 +786,221 @@ a:hover {
 }
 
 .section-indicator {
-    position: fixed;
+    --wheel-size: 325px;
+    --leader-rise: 20px;
+    --label-lead-in: 10px;
+    --label-height: 18px;
+    --label-size: 0.6rem;
+    --hud-ink: var(--blue);
+    --hud-ring: var(--line);
+    --hud-surface: var(--background);
 
-    left: 0;
+    /* Its normal position is the footer's top edge. */
+    position: sticky;
     bottom: 0;
-
-    width:
-        min(
-            760px,
-            100vw
-        );
-
-    height: 330px;
-
-    overflow: hidden;
-
+    height: 0;
     z-index: 50;
-
     pointer-events: none;
-
     font-family: "Orbitron", sans-serif;
 }
 
-.section-arc {
+.section-dial {
     position: absolute;
-
-    left: -250px;
-    bottom: -282px;
-
-    width: 500px;
-    height: 500px;
-
-    z-index: 1;
-
-    border:
-        10px solid
-        var(--black);
-
-    border-radius: 50%;
-
-    box-shadow:
-        0 0 0 1px
-        var(--light-blue),
-
-        0 0 0 13px
-        rgba(48, 79, 112, 0.05);
-
-    will-change:
-        transform;
+    bottom: 0;
+    left: 0;
+    width: min(100%, 270px);
+    height: calc(var(--wheel-size) * 0.5);
+    overflow: hidden;
 }
 
-.section-arc::before {
-    content: "";
-
+.section-measurement-ring,
+.section-inner-ring {
     position: absolute;
-
-    inset: 40px;
-
-    background-color: var(--blue);
-
-    border:
-        6px solid
-        var(--black);
-
+    border: 1px solid var(--hud-ring);
     border-radius: 50%;
-
-    box-shadow:
-        inset 0 0 0 1px
-        rgba(255, 255, 255, 0.16);
 }
 
-.section-arc::after {
+.section-measurement-ring {
+    left: calc(var(--wheel-size) * -0.5);
+    bottom: calc(var(--wheel-size) * -0.565);
+    width: var(--wheel-size);
+    height: var(--wheel-size);
+    background: var(--hud-surface);
+}
+
+.section-measurement-ring::after,
+.section-inner-ring::after {
     content: "";
-
     position: absolute;
-
-    inset: 64px;
-
-    border:
-        2px solid
-        var(--black);
-
     border-radius: 50%;
+}
 
-    box-shadow:
-        0 0 0 5px
-        rgba(8, 9, 10, 0.08);
+.section-measurement-ring::after {
+    inset: 13px;
+    border: 1px solid var(--hud-ring);
+}
+
+.section-tick {
+    position: absolute;
+    inset: 0;
+    transform: rotate(var(--tick-angle));
+}
+
+.section-tick::before {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 50%;
+    width: 1px;
+    height: 4px;
+    background: var(--hud-ring);
+}
+
+.section-tick:nth-child(5n + 1)::before {
+    height: 8px;
+    background: var(--hud-ink);
+}
+
+.section-inner-ring {
+    left: calc(var(--wheel-size) * -0.36);
+    bottom: calc(var(--wheel-size) * -0.425);
+    width: calc(var(--wheel-size) * 0.72);
+    height: calc(var(--wheel-size) * 0.72);
+    background: var(--blue);
+}
+
+.section-inner-ring::after {
+    inset: 4px;
+    border: 1px solid var(--light-blue);
 }
 
 #section-number {
     position: absolute;
 
-    left: 52px;
-    bottom: 36px;
+    /* Center of the visible blue face after it is clipped at both edges. */
+    left: calc(var(--wheel-size) * 0.145);
+    bottom: calc(var(--wheel-size) * 0.123);
+    transform: translate(-50%, 50%);
 
-    z-index: 5;
-
+    background-color: var(--blue);
     color: white;
-
-    font-family: "Orbitron", sans-serif;
-
-    font-size: 1.1rem;
+    font-size: 0.82rem;
     font-weight: 600;
-
+    font-variant-numeric: tabular-nums;
     line-height: 1;
-
-    letter-spacing: 0.08em;
-
-    text-shadow:
-        2px 2px 0
-        rgba(8, 9, 10, 0.38);
+    letter-spacing: 0.04em;
 }
 
+/*
+ * AI Prompt — December 13, 2026 (Condensed from original conversation).
+ * Prompt 2 — Section label
+ * Design assistance: ChatGPT. Implementation: Codex.
+ *
+ * The solid background behind the wheel's section name looks a little out of
+ * place against the striped background of the website. Instead of trying to
+ * hide the box, I want to make it feel like an intentional part of the design.
+ *
+ * Give it a small industrial-style label with a dark navy background, a clipped
+ * top-right corner, and a subtle vertical accent line on the left. Keep the
+ * padding minimal so the box isn't much larger than the text itself.
+ *
+ * Make sure the connecting line meets the box naturally and that the text is
+ * readable in both light and dark mode.
+ *
+ * I'm happy with how the wheel moves now, so only change the appearance of the
+ * section label.
+ */
 .wheel-callout {
     position: absolute;
+    left: calc(var(--wheel-size) * 0.35355);
+    bottom: calc(var(--wheel-size) * 0.28855);
+    color: var(--hud-ink);
+}
 
-    left: 0;
-    bottom: 0;
+.callout-dot,
+.callout-diagonal,
+.callout-flat,
+.callout-label-window {
+    position: absolute;
+}
 
-    width: 190px;
-    height: 80px;
-
-    z-index: 6;
-
-    opacity: 0;
-
-    transform:
-        translate3d(
-            0,
-            0,
-            0
-        );
-
-    will-change:
-        transform,
-        opacity;
+.callout-diagonal,
+.callout-flat {
+    height: 1px;
+    background: currentColor;
 }
 
 .callout-dot {
-    position: absolute;
-
-    left: -5px;
-    bottom: -5px;
-
-    width: 10px;
-    height: 10px;
-
-    background-color: var(--accent);
-
-    border:
-        2px solid
-        var(--background);
-
+    left: -3px;
+    bottom: -3px;
+    width: 6px;
+    height: 6px;
+    border: 1px solid var(--hud-surface);
     border-radius: 50%;
-
-    box-shadow:
-        0 0 0 1px
-        var(--accent);
+    background: var(--accent);
+    z-index: 1;
 }
 
 .callout-diagonal {
-    position: absolute;
-
-    left: 3px;
-    bottom: 3px;
-
-    width: 44px;
-    height: 2px;
-
-    background-color: var(--line);
-
-    transform-origin:
-        left center;
-
-    transform:
-        rotate(-45deg);
+    left: 0;
+    bottom: -0.5px;
+    width: calc(var(--leader-rise) * 1.41421);
+    transform: rotate(-45deg);
+    transform-origin: left center;
 }
 
 .callout-flat {
-    position: absolute;
+    left: var(--leader-rise);
+    bottom: calc(var(--leader-rise) - 0.5px);
+    width: calc(var(--label-lead-in) + 1px);
+}
 
-    left: 34px;
-    bottom: 34px;
+.callout-label-window {
+    left: calc(var(--leader-rise) + var(--label-lead-in));
+    bottom: calc(var(--leader-rise) - var(--label-height) / 2);
+    width: max-content;
+    height: var(--label-height);
+    overflow: hidden;
+}
 
-    width: 125px;
-    height: 2px;
-
-    background-color: var(--line);
+.callout-labels {
+    transform: translateY(calc(var(--label-height) * var(--label-offset, 0)));
 }
 
 .callout-title {
-    position: absolute;
-
-    left: 39px;
-    bottom: 38px;
-
-    color: var(--gray);
-
-    font-family: "Orbitron", sans-serif;
-
-    font-size: 0.67rem;
+    position: relative;
+    isolation: isolate;
+    display: block;
+    width: max-content;
+    padding: 4px 8px;
+    background: var(--light-blue);
+    color: #e8ecef;
+    clip-path: polygon(0 0, calc(100% - 5px) 0, 100% 5px, 100% 100%, 0 100%);
+    font-size: var(--label-size);
     font-weight: 600;
-
-    line-height: 1;
-
-    letter-spacing: 0.13em;
-
+    line-height: calc(var(--label-height) - 8px);
+    letter-spacing: 0.07em;
     text-transform: uppercase;
-
     white-space: nowrap;
 }
 
-.wheel-callout.is-active .callout-diagonal,
-.wheel-callout.is-active .callout-flat {
-    background-color: var(--black);
+.callout-title::before,
+.callout-title::after {
+    content: "";
+    position: absolute;
 }
 
-.wheel-callout.is-active .callout-title {
-    color: var(--black);
+.callout-title::before {
+    inset: 1px;
+    z-index: -1;
+    background: var(--blue);
+    clip-path: polygon(0 0, calc(100% - 4px) 0, 100% 4px, 100% 100%, 0 100%);
+}
+
+.callout-title::after {
+    inset: 5px auto 5px 4px;
+    width: 1px;
+    background: var(--light-blue);
 }
 
 footer {
@@ -1156,6 +1149,10 @@ body.dark-mode article h3 {
         #52616d;
 }
 
+body.dark-mode .project-grid h4 {
+    color: var(--light-blue);
+}
+
 body.dark-mode figure {
     background-color: #0e141a;
 
@@ -1196,6 +1193,12 @@ body.dark-mode .side-label {
     color: var(--light-blue);
 }
 
+body.dark-mode .side-data dt,
+body.dark-mode .interest-list li::before,
+body.dark-mode .contact-links span {
+    color: #aeb8c0;
+}
+
 body.dark-mode .side-data div,
 body.dark-mode .interest-list li,
 body.dark-mode .contact-links p {
@@ -1207,53 +1210,10 @@ body.dark-mode .side-data dd {
     color: #e8ecef;
 }
 
-body.dark-mode .section-arc {
-    border-color: #000000;
-
-    box-shadow:
-        0 0 0 1px
-        var(--light-blue),
-
-        0 0 0 13px
-        rgba(143, 167, 188, 0.05);
-}
-
-body.dark-mode .section-arc::before {
-    background-color:
-        var(--blue);
-
-    border-color:
-        #000000;
-}
-
-body.dark-mode .section-arc::after {
-    border-color: #000000;
-
-    box-shadow:
-        0 0 0 5px
-        rgba(0, 0, 0, 0.14);
-}
-
-body.dark-mode .callout-dot {
-    border-color: #08090a;
-}
-
-body.dark-mode .callout-diagonal,
-body.dark-mode .callout-flat {
-    background-color: #63798d;
-}
-
-body.dark-mode .callout-title {
-    color: #8fa7bc;
-}
-
-body.dark-mode .wheel-callout.is-active .callout-diagonal,
-body.dark-mode .wheel-callout.is-active .callout-flat {
-    background-color: #e8ecef;
-}
-
-body.dark-mode .wheel-callout.is-active .callout-title {
-    color: #e8ecef;
+body.dark-mode .section-indicator {
+    --hud-ink: #e8ecef;
+    --hud-ring: #63798d;
+    --hud-surface: var(--black);
 }
 
 @media (min-width: 600px) {
@@ -1393,6 +1353,10 @@ body.dark-mode .wheel-callout.is-active .callout-title {
         margin-bottom: 22px;
     }
 
+    #projects-heading {
+        font-size: min(1.85rem, 7.7vw);
+    }
+
     h3 {
         font-size: 1.25rem;
     }
@@ -1414,65 +1378,16 @@ body.dark-mode .wheel-callout.is-active .callout-title {
         padding: 17px;
     }
 
-    .project-grid article p {
-        font-size: 0.88rem;
-    }
-
     .section-indicator {
-        width: 100vw;
-        height: 250px;
-    }
-
-    .section-arc {
-        left: -180px;
-        bottom: -204px;
-
-        width: 360px;
-        height: 360px;
-
-        border-width: 7px;
-    }
-
-    .section-arc::before {
-        inset: 29px;
-
-        border-width: 5px;
-    }
-
-    .section-arc::after {
-        inset: 48px;
-
-        border-width: 2px;
+        --wheel-size: 234px;
+        --leader-rise: 16px;
+        --label-lead-in: 8px;
+        --label-height: 17px;
+        --label-size: 0.54rem;
     }
 
     #section-number {
-        left: 35px;
-        bottom: 31px;
-
-        font-size: 0.9rem;
-    }
-
-    .wheel-callout {
-        width: 160px;
-        height: 70px;
-    }
-
-    .callout-diagonal {
-        width: 36px;
-    }
-
-    .callout-flat {
-        left: 29px;
-        bottom: 29px;
-
-        width: 100px;
-    }
-
-    .callout-title {
-        left: 34px;
-        bottom: 33px;
-
-        font-size: 0.56rem;
+        font-size: 0.7rem;
     }
 
     footer {
