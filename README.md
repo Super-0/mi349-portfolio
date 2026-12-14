@@ -30,8 +30,3 @@ I documented relevant AI prompts as comments within my source code.
 
 Netlify: https://benjikovarik.netlify.app
 Github: https://github.com/Super-0/mi349-portfolio/edit/final
-
-
-
-
-[https://benjaminkovarik.netlify.app/](https://benjaminkovarik.netlify.app/)
