@@ -24,7 +24,7 @@ For the design of my website, I took a lot of inspiration from the Y2K aesthetic
 
 ## AI Usage
 
-Throughout the development of my portfolio, I used AI tools such as ChatGPT and Codex to help with writing code, debugging, improving the design, and organizing content. I also documented relevant AI prompts as comments within my source code.
+I documented relevant AI prompts as comments within my source code.
 
 ## Deployment
 
